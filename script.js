@@ -159,20 +159,29 @@ document.getElementById("theme-btn").addEventListener("click", function () {
 });
 
 /* 5. Environment detection */
-
 const host = window.location.hostname;
 
 let source;
 
-if (host === "") {
+if (window.location.protocol === "file:") {
   source = "💻 Opened as a file on your laptop";
+
 } else if (host === "localhost" || host === "127.0.0.1") {
   source = "💻 Live Server on your laptop";
-} else if (host.includes("s3")) {
-  source = "🪣 Amazon S3 static website";
+
+} else if (host === "tanashreedone.github.io") {
+  source = "🌐 GitHub Pages · " + host;
+
+} else if (host.includes("s3-website") || host.includes("s3.amazonaws.com")) {
+  source = "🪣 Amazon S3 · " + host;
+
+} else if (host.includes("compute.amazonaws.com")) {
+  source = "☁️ Amazon EC2 · " + host;
+
 } else {
-  source = "☁️ EC2 web server · " + host;
+  source = "🌐 Hosted website · " + host;
 }
 
 document.getElementById("served-from").textContent = source;
+
 document.getElementById("year").textContent = new Date().getFullYear();
