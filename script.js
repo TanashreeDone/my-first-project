@@ -50,6 +50,8 @@ const modules = [
 const team = [
   { name: "Faculty", role: "Repository owner" },
   { name: "Student A", role: "Developer" }
+  { name: "Tanashree Done", role: "Developer" }
+
   // add your line here →  ,{ name: "Riya Sharma", role: "Developer" }
 ];
 
